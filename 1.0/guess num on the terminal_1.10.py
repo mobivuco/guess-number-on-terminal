@@ -26,7 +26,7 @@ def play_floor(floor, hp, max_hp):
         try_w = "try" if tries == 1 else "tries"
 
         if guess == num:
-            print(f"\n🎉 Yes, it is {num}! Cleared Floor {floor} in {tries} {try_w}!")
+            print(f"\nYes, it is {num}! Cleared Floor {floor} in {tries} {try_w}!")
             if tries <= 3:
                 hp = min(max_hp, hp + 2)
                 print(f"[Fast Clear Bonus] <= 3 tries! Restored 2 HP ({hp}/{max_hp}).")
