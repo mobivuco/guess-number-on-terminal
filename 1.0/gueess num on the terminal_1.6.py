@@ -48,7 +48,7 @@ while True:
             print(f"You guessed it in {tries} {try_w}!")
             if best_tries[choice] is None or tries < best_tries[choice]:
                 best_tries[choice] = tries
-                print(f"🎉 New Record for {diff_names[choice]} mode!")
+                print(f"New Record for {diff_names[choice]} mode!")
             break
         else:
             if guess < num:
