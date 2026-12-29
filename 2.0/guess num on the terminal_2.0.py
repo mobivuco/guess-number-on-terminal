@@ -82,11 +82,11 @@ def play_floor(floor, player):
 
     if "parity" in player["talents"]:
         parity_str = "EVEN" if num % 2 == 0 else "ODD"
-        print(f"[Parity Radar] The secret number is {parity_str}.")
+        print(f"[Parity Radar] The secret number is {parity_str}")
 
     if "math_wiz" in player["talents"]:
         div3_str = "IS" if num % 3 == 0 else "is NOT"
-        print(f"[Mathematician] The number {div3_str} divisible by 3.")
+        print(f"[Mathematician] The number {div3_str} divisible by 3")
 
     print("-" * 45)
 
@@ -94,11 +94,11 @@ def play_floor(floor, player):
         try:
             guess = int(input(f"[HP: {player['hp']}] Guess ({low}-{high}): "))
         except ValueError:
-            print("Invalid input. Please enter a valid number.")
+            print("Invalid input. Please enter a valid number")
             continue
 
         if guess < low or guess > high:
-            print(f"Out of range! Enter a number between {low} and {high}.")
+            print(f"Out of range! Enter a number between {low} and {high}")
             continue
 
         tries += 1
@@ -111,13 +111,13 @@ def play_floor(floor, player):
 
         if "shield" in player["talents"] and not shield_used:
             shield_used = True
-            print("[Time Hourglass] First mistake protected! 0 HP lost.")
+            print("[Time Hourglass] First mistake protected! 0 HP lost")
         elif "lucky_coin" in player["talents"] and random.random() < 0.25:
-            print("[Lucky Coin] Dodged damage! 0 HP lost.")
+            print("[Lucky Coin] Dodged damage! 0 HP lost")
         else:
             player["hp"] -= 1
             if player["hp"] <= 0:
-                print(f"\nYou ran out of HP! The secret number was {num}.")
+                print(f"\nYou ran out of HP! The secret number was {num}")
                 return False
 
         if guess < num:
@@ -174,7 +174,7 @@ def main():
                 choose_talent(player)
                 floor += 1
             else:
-                print(f"\nGAME OVER! You reached Floor {floor}.")
+                print(f"\nGAME OVER! You reached Floor {floor}")
                 break
 
         play_again = input("\nWould you like to climb the tower again? (yes/no): ").strip().lower()
