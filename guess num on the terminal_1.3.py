@@ -10,7 +10,7 @@ while True:
         try:
             guess = int(input(f"Guess {low}~{high} number: "))
         except ValueError:
-            print("Please enter a value number")
+            print("Please enter a valid number")
             continue
 
         if guess < low or guess > high:
@@ -34,12 +34,12 @@ while True:
                 hint = "a bit low" if guess < num else "a bit high"
                 print(f"So close! Just {hint}, guess {low}~{high} again")
             elif guess < num:
-                    print(f"This number is too low, guess {low}~{high} again")
+                print(f"This number is too low, guess {low}~{high} again")
             else:
-                    print(f"This number is too high, guess {low}~{high} again")
+                print(f"This number is too high, guess {low}~{high} again")
 
     play_again = input("\nPlay again? enter (yes/no): ").strip().lower()
-    if play_again != "yes":
+    if play_again not in ("yes", "y"):
         print("Thanks for playing")
         break
     print("-" * 30)
